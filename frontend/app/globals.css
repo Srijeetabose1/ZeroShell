@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cyan: #00D4FF;
+  --pink: #FF2D6B;
+  --yellow: #FFD600;
+  --dark: #0A0A0A;
+  --card: #111111;
+  --border: #2a2a2a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--dark);
+  color: #ffffff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Terminal cursor blink */
+.cursor-blink::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: var(--cyan);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* Terminal text */
+.font-mono { font-family: 'Space Mono', 'Courier New', monospace; }
+
+/* Neon glow effects */
+.glow-cyan { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+.glow-pink { box-shadow: 0 0 20px rgba(255, 45, 107, 0.3); }
+.glow-yellow { box-shadow: 0 0 20px rgba(255, 214, 0, 0.3); }
+
+/* Card style */
+.zs-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0;
+}
+
+/* Button base */
+.zs-btn {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 2px solid;
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+.zs-btn:hover {
+  transform: translateY(-1px);
+}
+
+.zs-btn:active {
+  transform: translateY(0);
+}
+
+/* Input style */
+.zs-input {
+  background: #000;
+  border: 2px solid var(--border);
+  color: #fff;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  padding: 10px 12px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.zs-input:focus {
+  border-color: var(--cyan);
+}
+
+/* Log types */
+.log-install { border-left: 3px solid var(--yellow); background: rgba(255, 214, 0, 0.05); }
+.log-complete { border-left: 3px solid #00ff88; background: rgba(0, 255, 136, 0.08); }
+.log-error { border-left: 3px solid var(--pink); background: rgba(255, 45, 107, 0.08); }
+.log-warn { border-left: 3px solid #ff8c00; background: rgba(255, 140, 0, 0.08); }
+.log-info { border-left: 3px solid var(--cyan); background: rgba(0, 212, 255, 0.05); }
+
+/* Geometric decorations */
+.geo-diamond {
+  width: 40px;
+  height: 40px;
+  transform: rotate(45deg);
+}
+
+/* Typing animation */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.typing-text {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 2s steps(40, end) forwards;
+}
